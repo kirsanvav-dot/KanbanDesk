@@ -1,5 +1,7 @@
-import { KanbanBoard } from "@/components/KanbanBoard";
+"use client";
+
+import { AppGate } from "@/components/AppGate";
 
 export default function Home() {
-  return <KanbanBoard />;
+  return <AppGate />;
 }

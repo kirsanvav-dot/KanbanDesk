@@ -1,6 +1,6 @@
 # Frontend — Kanban Studio
 
-Client-only Next.js demo of a single-board Kanban workspace. All board state lives in React memory; there is no API, auth, or persistence yet.
+Next.js Kanban board with session-based login and persistent board state via the backend API.
 
 ## Tech stack
 
@@ -16,12 +16,19 @@ Client-only Next.js demo of a single-board Kanban workspace. All board state liv
 frontend/
   src/
     app/           # Next.js App Router — layout, page, global styles
-    components/    # Kanban UI components
-    lib/           # Data types, initial seed data, pure board logic
+    components/    # Kanban UI, auth gate, login form
+    lib/           # API client, board types, pure board logic
     test/          # Vitest setup
-  tests/           # Playwright E2E specs
+  tests/           # Playwright E2E specs + helpers
   public/          # Static assets
 ```
+
+## Auth and persistence
+
+- `fetchMe()` / `login()` / `logout()` — session auth (`src/lib/api.ts`)
+- `fetchBoard()` / `saveBoard()` — `GET`/`PUT /api/board`
+- `usePersistentBoard` — load board, debounced column renames, save on change
+- Dev mode: `next.config.ts` rewrites `/api/*` to backend on port 8000
 
 ## Data model (`src/lib/kanban.ts`)
 
@@ -44,88 +51,48 @@ Pure functions:
 
 | Component | File | Role |
 |-----------|------|------|
-| `KanbanBoard` | `KanbanBoard.tsx` | Root board: owns `BoardData` state, wires DnD context, header, column grid |
-| `KanbanColumn` | `KanbanColumn.tsx` | Single column: droppable zone, inline title rename, card list, add-card form |
-| `KanbanCard` | `KanbanCard.tsx` | Sortable card with title, details, delete button |
+| `AppGate` | `AppGate.tsx` | Auth gate: login form or board |
+| `LoginForm` | `LoginForm.tsx` | Sign-in form |
+| `KanbanBoard` | `KanbanBoard.tsx` | Board state, DnD, header with logout |
+| `KanbanColumn` | `KanbanColumn.tsx` | Single column: droppable zone, rename, cards, add form |
+| `KanbanCard` | `KanbanCard.tsx` | Sortable card with edit, delete |
 | `KanbanCardPreview` | `KanbanCardPreview.tsx` | Static card shown in `DragOverlay` while dragging |
-| `NewCardForm` | `NewCardForm.tsx` | Collapsible form to add a card (title required, details optional) |
-
-### State flow
-
-`KanbanBoard` holds `board: BoardData` and `activeCardId` in `useState`. Handlers update board immutably:
-
-- `handleDragEnd` → `moveCard`
-- `handleRenameColumn` → map column titles
-- `handleAddCard` → `createId`, append to `cards` and column `cardIds`
-- `handleDeleteCard` → remove from `cards` and column `cardIds`
-
-No context, no external store, no side effects.
-
-### Drag and drop
-
-- `DndContext` with `PointerSensor` (6px activation distance), `closestCorners` collision detection
-- Columns are droppable (`useDroppable`); cards are sortable (`useSortable` + `SortableContext`)
-- `DragOverlay` renders `KanbanCardPreview` for the active card
-
-## Styling
-
-CSS variables in `globals.css` match the project color scheme:
-
-- `--accent-yellow` `#ecad0a`
-- `--primary-blue` `#209dd7`
-- `--secondary-purple` `#753991` (submit buttons)
-- `--navy-dark` `#032147`
-- `--gray-text` `#888888`
-
-Fonts: **Space Grotesk** (display) and **Manrope** (body) via `next/font/google` in `layout.tsx`.
+| `NewCardForm` | `NewCardForm.tsx` | Collapsible form to add a card |
 
 ## Entry point
 
-`src/app/page.tsx` renders `<KanbanBoard />` as the sole page at `/`.
+`src/app/page.tsx` renders `<AppGate />`.
 
 ## Tests
 
 ### Unit (`npm run test:unit`)
 
-- `src/lib/kanban.test.ts` — 3 tests for `moveCard` (reorder, cross-column, drop to column)
-- `src/components/KanbanBoard.test.tsx` — 3 tests (5 columns render, rename, add/remove card)
+- `src/lib/kanban.test.ts` — moveCard logic
+- `src/components/KanbanBoard.test.tsx` — board interactions + edit
+- `src/lib/api.test.ts` — board API client
+- `src/components/LoginForm.test.tsx` — form validation
+- `src/components/AppGate.test.tsx` — auth gating
 
 ### E2E (`npm run test:e2e`)
 
-Playwright starts `next dev` on port 3000 automatically.
+Playwright starts backend (port 8000) and frontend dev server (port 3000).
 
-- Board loads with 5 columns
-- Add card via form
-- Drag card between columns (mouse simulation)
-
-Run all: `npm run test:all`.
+- `tests/auth.spec.ts` — login, logout, session persistence, invalid credentials
+- `tests/kanban.spec.ts` — board features (after login)
+- `tests/persistence.spec.ts` — reload persistence (add, edit, rename, drag)
 
 ## What is not implemented yet
 
-These are required by the full MVP but absent from this demo:
+- **AI chat sidebar**
 
-- **Card editing** — cards can be added and deleted, but title/details cannot be edited in place
-- **Authentication** — no login/logout
-- **Backend API** — no fetch calls; state resets on page reload
-- **Persistence** — no database or local storage
-- **AI chat sidebar** — not present
-- **Static export config** — `next.config.ts` has no `output: 'export'` (needed when FastAPI serves the build)
+Static export: `next.config.ts` has `output: 'export'`. Build via `scripts/build-frontend.sh` or Docker.
 
 ## Scripts
 
 | Command | Purpose |
 |---------|---------|
-| `npm run dev` | Development server |
-| `npm run build` | Production build |
-| `npm run start` | Serve production build |
-| `npm run lint` | ESLint |
+| `npm run dev` | Development server (proxy `/api` to backend) |
+| `npm run build` | Production static build |
 | `npm run test:unit` | Vitest |
 | `npm run test:e2e` | Playwright |
 | `npm run test:all` | Unit + E2E |
-
-## Conventions for future work
-
-- Keep board types in `src/lib/kanban.ts`; extend types there before touching components
-- Prefer pure functions for board mutations (testable without React)
-- Use `data-testid` on columns (`column-{id}`) and cards (`card-{id}`) for tests
-- Match existing Tailwind patterns and CSS variable usage when adding UI

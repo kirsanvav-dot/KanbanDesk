@@ -2,7 +2,7 @@
 
 High-level roadmap for the Project Management MVP. Each part has substeps (checkboxes), tests, and success criteria.
 
-**Current status:** Part 1 in progress.
+**Current status:** Part 9 complete. Next: Part 10 (AI chat sidebar).
 
 ---
 
@@ -15,7 +15,7 @@ Document the project, describe the existing frontend, and get user approval befo
 - [x] Review root `AGENTS.md` and existing `frontend/` code
 - [x] Create `frontend/AGENTS.md` describing the demo frontend
 - [x] Enrich this document with detailed substeps, tests, and success criteria for Parts 2–10
-- [ ] User reviews and approves this plan
+- [x] User reviews and approves this plan
 
 ### Tests
 
@@ -35,28 +35,28 @@ Docker infrastructure, FastAPI backend skeleton, start/stop scripts. Confirm hel
 
 ### Substeps
 
-- [ ] Create `backend/pyproject.toml` (or `requirements.txt`) with FastAPI, uvicorn, httpx for tests
-- [ ] Create `backend/app/main.py` with:
-  - [ ] `GET /api/health` returning JSON `{"status": "ok"}`
-  - [ ] Static file mount serving a minimal `backend/static/index.html` ("hello world")
-  - [ ] Root `/` serves the static HTML
-- [ ] Create `Dockerfile` (multi-stage optional; single stage is fine for MVP):
-  - [ ] Install Node, build frontend placeholder or copy static hello HTML
-  - [ ] Install Python deps via `uv`
-  - [ ] Expose port (e.g. 8000), run uvicorn
-- [ ] Create `.dockerignore` (exclude `node_modules`, `.git`, `__pycache__`, etc.)
-- [ ] Create start/stop scripts in `scripts/`:
-  - [ ] `start-mac.sh`, `start-linux.sh`, `start-windows.bat` (or `.ps1`)
-  - [ ] `stop-mac.sh`, `stop-linux.sh`, `stop-windows.bat`
-  - [ ] Scripts build image, run container, map port; stop scripts tear down container
-- [ ] Add minimal root `README.md` with start/stop instructions
+- [x] Create `backend/pyproject.toml` (or `requirements.txt`) with FastAPI, uvicorn, httpx for tests
+- [x] Create `backend/app/main.py` with:
+  - [x] `GET /api/health` returning JSON `{"status": "ok"}`
+  - [x] Static file mount serving a minimal `backend/static/index.html` ("hello world")
+  - [x] Root `/` serves the static HTML
+- [x] Create `Dockerfile` (multi-stage optional; single stage is fine for MVP):
+  - [x] Install Node, build frontend placeholder or copy static hello HTML
+  - [x] Install Python deps via `uv`
+  - [x] Expose port (e.g. 8000), run uvicorn
+- [x] Create `.dockerignore` (exclude `node_modules`, `.git`, `__pycache__`, etc.)
+- [x] Create start/stop scripts in `scripts/`:
+  - [x] `start-mac.sh`, `start-linux.sh`, `start-windows.bat` (or `.ps1`)
+  - [x] `stop-mac.sh`, `stop-linux.sh`, `stop-windows.bat`
+  - [x] Scripts build image, run container, map port; stop scripts tear down container
+- [x] Add minimal root `README.md` with start/stop instructions
 
 ### Tests
 
-- [ ] Backend unit test: `GET /api/health` returns 200
-- [ ] Backend unit test: `GET /` returns HTML containing "hello" (or equivalent)
-- [ ] Manual: run start script, open browser at `http://localhost:<port>/`, see hello page
-- [ ] Manual: `curl http://localhost:<port>/api/health` returns JSON
+- [x] Backend unit test: `GET /api/health` returns 200
+- [x] Backend unit test: `GET /` returns HTML containing "hello" (or equivalent)
+- [x] Manual: run start script, open browser at `http://localhost:<port>/`, see hello page
+- [x] Manual: `curl http://localhost:<port>/api/health` returns JSON
 
 ### Success criteria
 
@@ -73,18 +73,18 @@ Build the Next.js frontend as static files and serve them from FastAPI at `/`.
 
 ### Substeps
 
-- [ ] Configure `frontend/next.config.ts` with `output: 'export'` and `images: { unoptimized: true }` if needed
-- [ ] Update Dockerfile build stage: `npm ci && npm run build` in `frontend/`, copy `out/` to backend static dir
-- [ ] Update FastAPI to serve exported static files at `/` (SPA fallback: unknown paths serve `index.html` if needed)
-- [ ] Ensure `/api/*` routes are registered before the static catch-all
-- [ ] Verify asset paths (`/_next/static/...`) resolve correctly when served from FastAPI
+- [x] Configure `frontend/next.config.ts` with `output: 'export'` and `images: { unoptimized: true }` if needed
+- [x] Update Dockerfile build stage: `npm ci && npm run build` in `frontend/`, copy `out/` to backend static dir
+- [x] Update FastAPI to serve exported static files at `/` (SPA fallback: unknown paths serve `index.html` if needed)
+- [x] Ensure `/api/*` routes are registered before the static catch-all
+- [x] Verify asset paths (`/_next/static/...`) resolve correctly when served from FastAPI
 
 ### Tests
 
-- [ ] Frontend unit tests still pass: `cd frontend && npm run test:unit`
-- [ ] Frontend E2E tests pass against dev server: `cd frontend && npm run test:e2e`
+- [x] Frontend unit tests still pass: `cd frontend && npm run test:unit`
+- [x] Frontend E2E tests pass against dev server: `cd frontend && npm run test:e2e`
 - [ ] Integration: after Docker start, Playwright or manual check — board loads at `/`, 5 columns visible, add card works
-- [ ] `curl /api/health` still works alongside static frontend
+- [x] `curl /api/health` still works alongside static frontend
 
 ### Success criteria
 
@@ -100,24 +100,24 @@ Require login with hardcoded credentials (`user` / `password`) before viewing th
 
 ### Substeps
 
-- [ ] Backend: `POST /api/auth/login` — validate credentials, set HTTP-only session cookie (or signed token cookie)
-- [ ] Backend: `POST /api/auth/logout` — clear session
-- [ ] Backend: `GET /api/auth/me` — return current user or 401
-- [ ] Backend: protect `/api/board/*` routes (added in Part 6) with auth dependency
-- [ ] Backend: optionally redirect unauthenticated `/` requests to login page, or let frontend handle gating
-- [ ] Frontend: login page/component with username/password form
-- [ ] Frontend: store auth state (check `/api/auth/me` on load); show Kanban only when authenticated
-- [ ] Frontend: logout button in header
-- [ ] Seed default user `user` with password `password` in database or in-memory for MVP
+- [x] Backend: `POST /api/auth/login` — validate credentials, set HTTP-only session cookie (or signed token cookie)
+- [x] Backend: `POST /api/auth/logout` — clear session
+- [x] Backend: `GET /api/auth/me` — return current user or 401
+- [x] Backend: protect `/api/board/*` routes (added in Part 6) with auth dependency
+- [x] Backend: optionally redirect unauthenticated `/` requests to login page, or let frontend handle gating
+- [x] Frontend: login page/component with username/password form
+- [x] Frontend: store auth state (check `/api/auth/me` on load); show Kanban only when authenticated
+- [x] Frontend: logout button in header
+- [x] Seed default user `user` with password `password` in database or in-memory for MVP
 
 ### Tests
 
-- [ ] Backend: login with valid credentials returns 200 and sets cookie
-- [ ] Backend: login with invalid credentials returns 401
-- [ ] Backend: `/api/auth/me` returns user when logged in, 401 when not
-- [ ] Backend: protected endpoint returns 401 without session
-- [ ] Frontend unit tests: login form validation, conditional render of board
-- [ ] E2E: unauthenticated visit shows login; correct login shows board; logout returns to login
+- [x] Backend: login with valid credentials returns 200 and sets cookie
+- [x] Backend: login with invalid credentials returns 401
+- [x] Backend: `/api/auth/me` returns user when logged in, 401 when not
+- [x] Backend: protected endpoint returns 401 without session
+- [x] Frontend unit tests: login form validation, conditional render of board
+- [x] E2E: unauthenticated visit shows login; correct login shows board; logout returns to login
 
 ### Success criteria
 
@@ -133,17 +133,17 @@ Propose and document the SQLite schema for users and Kanban data. Get user sign-
 
 ### Substeps
 
-- [ ] Create `docs/DATABASE.md` with schema description
-- [ ] Define JSON schema or ERD for:
-  - [ ] `users` — id, username, password_hash (support multiple users; MVP seeds one)
-  - [ ] `boards` — id, user_id, name (one board per user for MVP)
-  - [ ] `columns` — id, board_id, title, position (fixed 5 per board)
-  - [ ] `cards` — id, column_id, title, details, position
-  - [ ] `chat_messages` — id, board_id, role, content, created_at (for Part 9)
-- [ ] Document how `BoardData` (frontend type) maps to/from DB rows
-- [ ] Document DB file location (e.g. `data/pm.db`), creation on first run, seed data
-- [ ] Save example board JSON in `docs/example-board.json`
-- [ ] **User sign-off** on schema before Part 6
+- [x] Create `docs/DATABASE.md` with schema description
+- [x] Define JSON schema or ERD for:
+  - [x] `users` — id, username, password_hash (support multiple users; MVP seeds one)
+  - [x] `boards` — id, user_id, name (one board per user for MVP)
+  - [x] `columns` — id, board_id, title, position (fixed 5 per board)
+  - [x] `cards` — id, column_id, title, details, position
+  - [x] `chat_messages` — id, board_id, role, content, created_at (for Part 9)
+- [x] Document how `BoardData` (frontend type) maps to/from DB rows
+- [x] Document DB file location (e.g. `data/pm.db`), creation on first run, seed data
+- [x] Save example board JSON in `docs/example-board.json`
+- [x] **User sign-off** on schema before Part 6
 
 ### Tests
 
@@ -163,26 +163,22 @@ Implement SQLite persistence and Kanban CRUD API for the authenticated user.
 
 ### Substeps
 
-- [ ] Add SQLAlchemy (or sqlite3) models matching approved schema
-- [ ] DB init on startup: create tables if missing, seed default user and board
-- [ ] `GET /api/board` — return full board as `BoardData` JSON for current user
-- [ ] `PUT /api/board` — replace full board state (simplest MVP approach)
-- [ ] Or granular endpoints if preferred:
-  - [ ] `PATCH /api/columns/{id}` — rename
-  - [ ] `POST /api/columns/{id}/cards` — create card
-  - [ ] `PATCH /api/cards/{id}` — update title/details
-  - [ ] `DELETE /api/cards/{id}` — delete card
-  - [ ] `POST /api/cards/{id}/move` — move/reorder
-- [ ] All board routes require authentication
-- [ ] Return proper 404/403 for wrong user or missing resources
+- [x] Add SQLAlchemy (or sqlite3) models matching approved schema
+- [x] DB init on startup: create tables if missing, seed default user and board
+- [x] `GET /api/board` — return full board as `BoardData` JSON for current user
+- [x] `PUT /api/board` — replace full board state (simplest MVP approach)
+- [x] All board routes require authentication
+- [x] Return proper 404/403 for wrong user or missing resources
+
+Granular endpoints deferred (full `PUT /api/board` used instead).
 
 ### Tests
 
-- [ ] Unit tests for DB init and seed
-- [ ] Unit tests for each API endpoint (use TestClient + temp SQLite DB)
-- [ ] Test: new user gets empty or seeded board
-- [ ] Test: board changes persist across requests
-- [ ] Test: user A cannot access user B's board
+- [x] Unit tests for DB init and seed
+- [x] Unit tests for each API endpoint (use TestClient + temp SQLite DB)
+- [x] Test: new user gets empty or seeded board
+- [x] Test: board changes persist across requests
+- [x] Test: user A cannot access user B's board
 
 ### Success criteria
 
@@ -198,23 +194,23 @@ Wire the frontend to the backend API for a persistent Kanban board.
 
 ### Substeps
 
-- [ ] Add API client module (`frontend/src/lib/api.ts`) — fetch wrapper with credentials
-- [ ] On login: fetch board from `GET /api/board`, replace `initialData`
-- [ ] On column rename, add/delete/move card: call API and update local state from response
-- [ ] Add **card editing** UI (inline or modal) — required by MVP, missing from demo
-- [ ] Debounce or flush column renames to API
-- [ ] Loading and error states for initial fetch and mutations
-- [ ] Optimistic updates optional; server response is source of truth on conflict
-- [ ] Remove or gate `initialData` — only used as fallback during dev
+- [x] Add API client module (`frontend/src/lib/api.ts`) — fetch wrapper with credentials
+- [x] On login: fetch board from `GET /api/board`, replace `initialData`
+- [x] On column rename, add/delete/move card: call API and update local state from response
+- [x] Add **card editing** UI (inline or modal) — required by MVP, missing from demo
+- [x] Debounce or flush column renames to API
+- [x] Loading and error states for initial fetch and mutations
+- [x] Optimistic updates optional; server response is source of truth on conflict
+- [x] Remove or gate `initialData` — only used in tests/seed
 
 ### Tests
 
-- [ ] Unit tests for API client (mock fetch)
-- [ ] Component tests with mocked API
-- [ ] E2E with full stack: login, add card, reload page — card still present
-- [ ] E2E: drag card, reload — position persisted
-- [ ] E2E: edit card title/details, reload — changes persisted
-- [ ] E2E: rename column, reload — name persisted
+- [x] Unit tests for API client (mock fetch)
+- [x] Component tests with mocked API
+- [x] E2E with full stack: login, add card, reload page — card still present
+- [x] E2E: drag card, reload — position persisted
+- [x] E2E: edit card title/details, reload — changes persisted
+- [x] E2E: rename column, reload — name persisted
 
 ### Success criteria
 
@@ -230,17 +226,17 @@ Backend can call OpenRouter. Verify with a simple arithmetic test.
 
 ### Substeps
 
-- [ ] Load `OPENROUTER_API_KEY` from `.env` (project root)
-- [ ] Add `backend/app/ai.py` — OpenRouter client using model `openai/gpt-oss-120b`
-- [ ] Add `POST /api/ai/test` (or internal test only) — send "What is 2+2?", return model response
-- [ ] Handle missing API key gracefully with clear error
-- [ ] Do not expose API key to frontend
+- [x] Load `OPENROUTER_API_KEY` from `.env` (project root)
+- [x] Add `backend/app/ai.py` — OpenRouter client using model `openai/gpt-oss-120b`
+- [x] Add `POST /api/ai/test` (or internal test only) — send "What is 2+2?", return model response
+- [x] Handle missing API key gracefully with clear error
+- [x] Do not expose API key to frontend
 
 ### Tests
 
-- [ ] Unit test with mocked OpenRouter response (no real API call in CI)
+- [x] Unit test with mocked OpenRouter response (no real API call in CI)
 - [ ] Manual/integration test with real key: response contains "4" for 2+2
-- [ ] Test: missing key returns 503 or 500 with safe message
+- [x] Test: missing key returns 503 or 500 with safe message
 
 ### Success criteria
 
@@ -256,23 +252,23 @@ AI receives board JSON, user message, and conversation history. Returns structur
 
 ### Substeps
 
-- [ ] Define Pydantic models for structured AI response, e.g.:
-  - [ ] `message: str` — reply to user
-  - [ ] `board_update: BoardData | null` — full or partial board replacement
-- [ ] Add `POST /api/ai/chat` — body: `{ message, history[] }`; loads current board from DB
-- [ ] System prompt: describe Kanban structure, allowed operations, column semantics
-- [ ] Use OpenRouter structured outputs / JSON mode for reliable parsing
-- [ ] If `board_update` present: validate and persist to DB, return updated board
-- [ ] Store chat messages in `chat_messages` table
-- [ ] Return `{ reply, board }` to frontend
+- [x] Define Pydantic models for structured AI response, e.g.:
+  - [x] `message: str` — reply to user
+  - [x] `board_update: BoardData | null` — full or partial board replacement
+- [x] Add `POST /api/ai/chat` — body: `{ message, history[] }`; loads current board from DB
+- [x] System prompt: describe Kanban structure, allowed operations, column semantics
+- [x] Use OpenRouter structured outputs / JSON mode for reliable parsing
+- [x] If `board_update` present: validate and persist to DB, return updated board
+- [x] Store chat messages in `chat_messages` table
+- [x] Return `{ reply, board }` to frontend
 
 ### Tests
 
-- [ ] Unit test: prompt includes board JSON
-- [ ] Unit test: parsed structured response applied to DB correctly
-- [ ] Unit test: invalid AI JSON handled without corrupting board
-- [ ] Integration test (mocked AI): "Add a card called X to Backlog" returns board with new card
-- [ ] Integration test (mocked AI): general question returns message only, board unchanged
+- [x] Unit test: prompt includes board JSON
+- [x] Unit test: parsed structured response applied to DB correctly
+- [x] Unit test: invalid AI JSON handled without corrupting board
+- [x] Integration test (mocked AI): "Add a card called X to Backlog" returns board with new card
+- [x] Integration test (mocked AI): general question returns message only, board unchanged
 
 ### Success criteria
 
@@ -341,10 +337,10 @@ flowchart TB
 | Gap | Addressed in |
 |-----|--------------|
 | No card editing | Part 7 |
-| No auth | Part 4 |
+| No auth | Part 4 (done) |
 | No API / persistence | Parts 6–7 |
 | No AI sidebar | Part 10 |
-| No static export | Part 3 |
+| No static export | Part 3 (done) |
 
 ## Approval
 
