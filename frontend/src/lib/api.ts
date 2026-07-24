@@ -77,3 +77,35 @@ export async function saveBoard(board: BoardData): Promise<BoardData> {
 
   return response.json();
 }
+
+export type ChatMessage = {
+  role: "user" | "assistant";
+  content: string;
+};
+
+export type ChatResponse = {
+  reply: string;
+  board: BoardData;
+};
+
+export async function sendChatMessage(
+  message: string,
+  history: ChatMessage[]
+): Promise<ChatResponse> {
+  const response = await apiFetch("/api/ai/chat", {
+    method: "POST",
+    body: JSON.stringify({ message, history }),
+  });
+
+  if (response.status === 503) {
+    throw new Error("AI is not configured.");
+  }
+  if (response.status === 502) {
+    throw new Error("AI returned an invalid response.");
+  }
+  if (!response.ok) {
+    throw new Error("Chat request failed.");
+  }
+
+  return response.json();
+}

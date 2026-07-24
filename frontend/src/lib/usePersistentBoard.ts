@@ -91,6 +91,18 @@ export function usePersistentBoard() {
     [persistBoard]
   );
 
+  const replaceBoard = useCallback((nextBoard: BoardData) => {
+    if (renameTimerRef.current) {
+      clearTimeout(renameTimerRef.current);
+      renameTimerRef.current = null;
+    }
+    saveVersionRef.current += 1;
+    boardRef.current = nextBoard;
+    setBoard(nextBoard);
+    setIsSaving(false);
+    setError(null);
+  }, []);
+
   return {
     board,
     isLoading,
@@ -98,5 +110,6 @@ export function usePersistentBoard() {
     error,
     loadBoard,
     applyChange,
+    replaceBoard,
   };
 }

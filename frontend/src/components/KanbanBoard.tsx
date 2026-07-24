@@ -11,6 +11,7 @@ import {
   type DragEndEvent,
   type DragStartEvent,
 } from "@dnd-kit/core";
+import { ChatSidebar } from "@/components/ChatSidebar";
 import { KanbanColumn } from "@/components/KanbanColumn";
 import { KanbanCardPreview } from "@/components/KanbanCardPreview";
 import { createId, moveCard } from "@/lib/kanban";
@@ -22,9 +23,10 @@ type KanbanBoardProps = {
 };
 
 export const KanbanBoard = ({ username, onLogout }: KanbanBoardProps) => {
-  const { board, isLoading, isSaving, error, loadBoard, applyChange } =
+  const { board, isLoading, isSaving, error, loadBoard, applyChange, replaceBoard } =
     usePersistentBoard();
   const [activeCardId, setActiveCardId] = useState<string | null>(null);
+  const [chatOpen, setChatOpen] = useState(true);
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -148,11 +150,11 @@ export const KanbanBoard = ({ username, onLogout }: KanbanBoardProps) => {
   const activeCard = activeCardId ? cardsById[activeCardId] : null;
 
   return (
-    <div className="relative overflow-hidden">
+    <div className="relative flex min-h-screen overflow-hidden">
       <div className="pointer-events-none absolute left-0 top-0 h-[420px] w-[420px] -translate-x-1/3 -translate-y-1/3 rounded-full bg-[radial-gradient(circle,_rgba(32,157,215,0.25)_0%,_rgba(32,157,215,0.05)_55%,_transparent_70%)]" />
       <div className="pointer-events-none absolute bottom-0 right-0 h-[520px] w-[520px] translate-x-1/4 translate-y-1/4 rounded-full bg-[radial-gradient(circle,_rgba(117,57,145,0.18)_0%,_rgba(117,57,145,0.05)_55%,_transparent_75%)]" />
 
-      <main className="relative mx-auto flex min-h-screen max-w-[1500px] flex-col gap-10 px-6 pb-16 pt-12">
+      <main className="relative mx-auto flex min-h-screen min-w-0 flex-1 flex-col gap-10 px-6 pb-16 pt-12">
         {error ? (
           <p className="rounded-2xl border border-[var(--stroke)] bg-white/90 px-4 py-3 text-sm text-[var(--secondary-purple)]">
             {error}
@@ -187,13 +189,25 @@ export const KanbanBoard = ({ username, onLogout }: KanbanBoardProps) => {
                   {username}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => void onLogout()}
-                className="rounded-full border border-[var(--stroke)] px-4 py-2 text-xs font-semibold uppercase tracking-wide text-[var(--gray-text)] transition hover:border-[var(--primary-blue)] hover:text-[var(--navy-dark)]"
-              >
-                Log out
-              </button>
+              <div className="flex flex-wrap items-center justify-end gap-2">
+                {!chatOpen ? (
+                  <button
+                    type="button"
+                    onClick={() => setChatOpen(true)}
+                    className="rounded-full bg-[var(--secondary-purple)] px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white"
+                    data-testid="open-chat"
+                  >
+                    Open AI chat
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  onClick={() => void onLogout()}
+                  className="rounded-full border border-[var(--stroke)] px-4 py-2 text-xs font-semibold uppercase tracking-wide text-[var(--gray-text)] transition hover:border-[var(--primary-blue)] hover:text-[var(--navy-dark)]"
+                >
+                  Log out
+                </button>
+              </div>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-4">
@@ -215,7 +229,7 @@ export const KanbanBoard = ({ username, onLogout }: KanbanBoardProps) => {
           onDragStart={handleDragStart}
           onDragEnd={handleDragEnd}
         >
-          <section className="grid gap-6 lg:grid-cols-5">
+          <section className="flex gap-6 overflow-x-auto pb-2">
             {board.columns.map((column) => (
               <KanbanColumn
                 key={column.id}
@@ -237,6 +251,14 @@ export const KanbanBoard = ({ username, onLogout }: KanbanBoardProps) => {
           </DragOverlay>
         </DndContext>
       </main>
+
+      <div className="relative z-10 sticky top-0 h-screen shrink-0">
+        <ChatSidebar
+          open={chatOpen}
+          onClose={() => setChatOpen(false)}
+          onBoardUpdate={replaceBoard}
+        />
+      </div>
     </div>
   );
 };

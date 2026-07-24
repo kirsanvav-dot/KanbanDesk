@@ -2,7 +2,7 @@
 
 High-level roadmap for the Project Management MVP. Each part has substeps (checkboxes), tests, and success criteria.
 
-**Current status:** Part 9 complete. Next: Part 10 (AI chat sidebar).
+**Current status:** Part 10 complete. MVP feature set done.
 
 ---
 
@@ -284,20 +284,20 @@ Beautiful sidebar UI for full AI chat. Kanban refreshes automatically when AI up
 
 ### Substeps
 
-- [ ] Add `ChatSidebar` component — message list, input, send button
-- [ ] Layout: board main area + collapsible/resizable sidebar (right side)
-- [ ] Style per color scheme (purple submit, blue accents, navy headings)
-- [ ] On send: `POST /api/ai/chat`, append user and assistant messages to UI
-- [ ] On response with updated board: replace board state, re-render Kanban
-- [ ] Loading indicator while AI responds; show errors inline
-- [ ] Sidebar works alongside existing board interactions (drag, edit, etc.)
+- [x] Add `ChatSidebar` component — message list, input, send button
+- [x] Layout: board main area + collapsible/resizable sidebar (right side)
+- [x] Style per color scheme (purple submit, blue accents, navy headings)
+- [x] On send: `POST /api/ai/chat`, append user and assistant messages to UI
+- [x] On response with updated board: replace board state, re-render Kanban
+- [x] Loading indicator while AI responds; show errors inline
+- [x] Sidebar works alongside existing board interactions (drag, edit, etc.)
 
 ### Tests
 
-- [ ] Component tests: render messages, send flow (mocked API)
-- [ ] E2E: open sidebar, send message, see reply
-- [ ] E2E (mocked or real AI): ask to create a card, board updates without manual refresh
-- [ ] E2E: board drag-and-drop still works with sidebar open
+- [x] Component tests: render messages, send flow (mocked API)
+- [x] E2E: open sidebar, send message, see reply
+- [x] E2E (mocked or real AI): ask to create a card, board updates without manual refresh
+- [x] E2E: board drag-and-drop still works with sidebar open
 
 ### Success criteria
 
@@ -339,7 +339,7 @@ flowchart TB
 | No card editing | Part 7 |
 | No auth | Part 4 (done) |
 | No API / persistence | Parts 6–7 |
-| No AI sidebar | Part 10 |
+| No AI sidebar | Part 10 (done) |
 | No static export | Part 3 (done) |
 
 ## Approval

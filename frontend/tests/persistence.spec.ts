@@ -46,10 +46,17 @@ test("persists card edit after reload", async ({ page }) => {
   await savePromise;
 
   const card = backlog.locator('[data-testid^="card-card-"]').filter({ hasText: cardTitle });
+  const cardTestId = await card.getAttribute("data-testid");
+  if (!cardTestId) {
+    throw new Error("Card is missing data-testid.");
+  }
   await card.getByRole("button", { name: /^edit /i }).click();
-  await card.getByLabel("Card title").fill(updatedTitle);
+
+  // Title moves into an input in edit mode, so hasText no longer matches.
+  const editingCard = backlog.getByTestId(cardTestId);
+  await editingCard.getByLabel("Card title").fill(updatedTitle);
   savePromise = boardSavePromise(page);
-  await card.getByRole("button", { name: /^save$/i }).click();
+  await editingCard.getByRole("button", { name: /^save$/i }).click();
   await savePromise;
 
   await page.reload();

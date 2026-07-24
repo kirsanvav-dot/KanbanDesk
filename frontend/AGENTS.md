@@ -27,7 +27,8 @@ frontend/
 
 - `fetchMe()` / `login()` / `logout()` — session auth (`src/lib/api.ts`)
 - `fetchBoard()` / `saveBoard()` — `GET`/`PUT /api/board`
-- `usePersistentBoard` — load board, debounced column renames, save on change
+- `sendChatMessage()` — `POST /api/ai/chat` with local history
+- `usePersistentBoard` — load board, debounced column renames, save on change, `replaceBoard` for AI updates
 - Dev mode: `next.config.ts` rewrites `/api/*` to backend on port 8000
 
 ## Data model (`src/lib/kanban.ts`)
@@ -53,7 +54,8 @@ Pure functions:
 |-----------|------|------|
 | `AppGate` | `AppGate.tsx` | Auth gate: login form or board |
 | `LoginForm` | `LoginForm.tsx` | Sign-in form |
-| `KanbanBoard` | `KanbanBoard.tsx` | Board state, DnD, header with logout |
+| `KanbanBoard` | `KanbanBoard.tsx` | Board state, DnD, header with logout and chat toggle |
+| `ChatSidebar` | `ChatSidebar.tsx` | AI chat panel; applies board updates from `/api/ai/chat` |
 | `KanbanColumn` | `KanbanColumn.tsx` | Single column: droppable zone, rename, cards, add form |
 | `KanbanCard` | `KanbanCard.tsx` | Sortable card with edit, delete |
 | `KanbanCardPreview` | `KanbanCardPreview.tsx` | Static card shown in `DragOverlay` while dragging |
@@ -69,9 +71,10 @@ Pure functions:
 
 - `src/lib/kanban.test.ts` — moveCard logic
 - `src/components/KanbanBoard.test.tsx` — board interactions + edit
-- `src/lib/api.test.ts` — board API client
+- `src/lib/api.test.ts` — board and chat API client
 - `src/components/LoginForm.test.tsx` — form validation
 - `src/components/AppGate.test.tsx` — auth gating
+- `src/components/ChatSidebar.test.tsx` — chat send flow
 
 ### E2E (`npm run test:e2e`)
 
@@ -80,10 +83,11 @@ Playwright starts backend (port 8000) and frontend dev server (port 3000).
 - `tests/auth.spec.ts` — login, logout, session persistence, invalid credentials
 - `tests/kanban.spec.ts` — board features (after login)
 - `tests/persistence.spec.ts` — reload persistence (add, edit, rename, drag)
+- `tests/chat.spec.ts` — AI sidebar (mocked `/api/ai/chat`), board update, DnD with sidebar open
 
 ## What is not implemented yet
 
-- **AI chat sidebar**
+None for the MVP feature set.
 
 Static export: `next.config.ts` has `output: 'export'`. Build via `scripts/build-frontend.sh` or Docker.
 
